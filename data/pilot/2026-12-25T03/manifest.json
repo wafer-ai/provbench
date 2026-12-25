@@ -1,0 +1,952 @@
+{
+ "slot": "2026-12-25T03",
+ "pilot": true,
+ "state": "complete",
+ "started_utc": "2026-12-25T03:08:42Z",
+ "finished_utc": "2026-12-25T03:27:56Z",
+ "salt": {
+  "value": "14634cba5dbe3e8fb6424db073c180f3344748faa3ae5f78e3a0327c167ad0d2",
+  "round": 6757886,
+  "signature": "8430004a6458471d280d206209d758cd1e0b7a28787981e7f36503f8945c6385c18067b4f5b11f95da72bcd3fb5b69070c772919a7b4af1802455a9285889a8b1e717c3c0134bc514a4b12929fc740b2da23a93bc8a1d6c05cd8ddb2f7df6591",
+  "source": "drand, chain 8990e7a9aaed, https://api.drand.sh/8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce/public/6757886"
+ },
+ "protocol_sha": "27bb2fa1c02fb8a29d83fb611c48e7448a1ad2a9609c818396305cf02744b0e0",
+ "code_sha": "689d9c0a61ff69432e46bface8e15c3aa818042fda03158c54ebe3271701d243",
+ "document_sha": "9a693c0d2ba7b0104d3fca6aebdb82818ba920ba4b60dd104f9ded9d487ef81d",
+ "operator": null,
+ "python": "3.15.3",
+ "system": "Darwin",
+ "vantage": {
+  "stated": "a laptop on a consumer internet connection",
+  "utc_offset_hours": -6.0
+ },
+ "parallel": 16,
+ "order": {
+  "deepseek/deepseek-v4.1-flash-1214": [
+   "inference-net/us/fast",
+   "digitalocean",
+   "stepfun/fp8",
+   "river",
+   "sail-research/fp4/us",
+   "fireworks",
+   "reka",
+   "ionstream",
+   "inworld/us",
+   "inferact-vllm/fast",
+   "wafer/us",
+   "doubleword/fp8/eu",
+   "sail-research/fp4",
+   "morph/fast",
+   "doubleword/fp8",
+   "relace/prime",
+   "fireworks/spot",
+   "alchemy/fp8",
+   "streamlake/fp8",
+   "ornn/fp8",
+   "morph/fp8",
+   "cohere/fp8",
+   "pareto-inference/fp8",
+   "makora/fp8",
+   "baseten/fast",
+   "parasail/fp8",
+   "primeintellect",
+   "featherless/fp8",
+   "baseten",
+   "together",
+   "fireworks/spot/flex",
+   "friendli",
+   "venice/fp8",
+   "baseten/us",
+   "particle-ai/us/fast",
+   "together/us",
+   "relace",
+   "together/spot",
+   "pearl-research/fp4",
+   "deepseek",
+   "tenstorrent/fp8",
+   "perplexity",
+   "fireworks/us",
+   "fireworks/flex",
+   "modal/fast",
+   "particle-ai/us",
+   "inferact-vllm/openrouter",
+   "krea/fp8",
+   "deepinfra/fp8",
+   "fireworks/us/spot",
+   "modal",
+   "dekallm",
+   "inceptron/fp4",
+   "crusoe/fp8",
+   "inference-net/fast",
+   "wafer/mxfp4",
+   "alibaba",
+   "cloudflare",
+   "fireworks/ultrafast",
+   "siliconflow/fp8",
+   "chutes/fp8",
+   "nex-agi",
+   "hyperbolic/fp4",
+   "primalabs/mxfp4",
+   "inference-net/fp8",
+   "doubleword/fp8/us",
+   "anyscale",
+   "coreweave/fp8",
+   "modelrun/fp4",
+   "inference-net/fp8/us"
+  ],
+  "deepseek/deepseek-v4.1-flash-1017": [
+   "modelrun/fp4",
+   "streamlake/fp8",
+   "fireworks/ultrafast",
+   "fireworks/spot/flex",
+   "together/spot",
+   "together/fast",
+   "sail-research/fp4/us",
+   "doubleword/fp8",
+   "baseten",
+   "stepfun/fp8",
+   "hyperbolic/fp8",
+   "inworld/us",
+   "particle-ai/fp8/fast",
+   "modal",
+   "makora/fp8",
+   "inference-net/fp8",
+   "google-vertex/global",
+   "crusoe/fp8/fast",
+   "wafer/us",
+   "deepinfra/fp8",
+   "near-ai",
+   "river",
+   "fireworks",
+   "mistral/fp8",
+   "parasail/fp8",
+   "cohere/fp8",
+   "digitalocean",
+   "primeintellect",
+   "together/us",
+   "together",
+   "sail-research/fp4",
+   "tenstorrent/fp8",
+   "primalabs",
+   "inference-net/us",
+   "baidu/fp8",
+   "fireworks/us/spot",
+   "deepinfra/fp8/flex",
+   "particle-ai/fp8",
+   "venice/fp8",
+   "inceptron/fp4",
+   "reka",
+   "fireworks/spot",
+   "pearl-research/fp4",
+   "anyscale",
+   "baseten/us",
+   "modal/fast",
+   "cloudflare",
+   "relace",
+   "fireworks/us",
+   "mistral/contributor",
+   "baseten/fast",
+   "relace/prime",
+   "wafer/mxfp4",
+   "crusoe/fp8",
+   "coreweave/fp8",
+   "alibaba",
+   "fireworks/flex",
+   "siliconflow/fp8",
+   "ambient/fp4"
+  ],
+  "deepseek/deepseek-v4.1-flash": [
+   "fireworks/us",
+   "parasail/fast",
+   "deepinfra/fp8/priority",
+   "together",
+   "deepinfra/fp8",
+   "fireworks",
+   "river",
+   "digitalocean",
+   "coreweave/fp8",
+   "cohere/fp8",
+   "relace",
+   "fireworks/us/spot",
+   "together/us",
+   "parasail/fp8",
+   "wafer/mxfp4",
+   "wafer/us",
+   "fireworks/spot",
+   "deepinfra/fp8/flex",
+   "baseten",
+   "google-vertex/global",
+   "relace/prime",
+   "crusoe/fp8",
+   "alibaba",
+   "modal",
+   "inference-net/fp8",
+   "baseten/us",
+   "inference-net/us",
+   "siliconflow/fp8",
+   "crusoe/fp8/fast",
+   "reka"
+  ],
+  "z-ai/glm-5.3-flash": [
+   "coreweave/nvfp4",
+   "friendli",
+   "baidu/fp8",
+   "inference-net/us",
+   "baseten/fp8",
+   "modal/fp4",
+   "deepinfra/fp4",
+   "ionstream/nvfp4",
+   "inceptron/fp8",
+   "fireworks/us/spot",
+   "digitalocean",
+   "near-ai/fp8",
+   "siliconflow/fp8",
+   "wafer/us",
+   "particle-ai/nvfp4/fast",
+   "particle-ai/nvfp4/us",
+   "cohere/nvfp4",
+   "sail-research/us",
+   "fireworks/spot/flex",
+   "hyperbolic/zdr/bf16",
+   "wafer/nvfp4",
+   "fireworks/us",
+   "mistral/fp8",
+   "streamlake/fp8",
+   "river",
+   "dekallm",
+   "together/us",
+   "fireworks/flex",
+   "parasail/fp8",
+   "together",
+   "pareto-inference/nvfp4",
+   "kt/fp8",
+   "crusoe/fp4",
+   "pearl-research/fp4",
+   "parasail/fast",
+   "sail-research/fp4",
+   "reka",
+   "makora/fp4",
+   "inference-net/fp4",
+   "z-ai/fp8",
+   "inworld/us",
+   "fireworks",
+   "mistral/contributor",
+   "doubleword/fp4",
+   "modelrun/fp4",
+   "fireworks/spot"
+  ],
+  "tencent/hy4-flash": [
+   "pearl-research/fp8",
+   "fireworks",
+   "featherless/fp8",
+   "fireworks/spot",
+   "deepinfra/fp8"
+  ],
+  "moonshotai/kimi-k3.1-pro": [
+   "inference-net/mxfp4/us",
+   "wafer/us",
+   "fireworks",
+   "nex-agi/mxfp4",
+   "river",
+   "wafer/mxfp4",
+   "relace/prime",
+   "digitalocean",
+   "modal/mxfp4",
+   "akashml/fp4",
+   "fireworks/ultrafast",
+   "doubleword/mxfp4/eu",
+   "alibaba/prime",
+   "inference-net/fast",
+   "baseten/fp8",
+   "primalabs/fast",
+   "azure",
+   "featherless/mxfp4",
+   "doubleword/mxfp4",
+   "together",
+   "particle-ai/mxfp4",
+   "inference-net/us/fast",
+   "ornn",
+   "sail-research/fp4",
+   "moonshotai/highspeed",
+   "deepinfra/bf16",
+   "inference-net/mxfp4",
+   "amazon-bedrock/us-east-1",
+   "sail-research/fp4/us",
+   "moonshotai/mxfp4",
+   "primalabs/mxfp4",
+   "relace/fp4",
+   "io-net/fp4",
+   "alibaba",
+   "morph/fp8",
+   "thinkingmachines/fp4",
+   "amazon-bedrock/us-east-2",
+   "fireworks/us",
+   "parasail/fp4",
+   "fireworks/spot",
+   "particle-ai/mxfp4/fast",
+   "fireworks/us/spot",
+   "kt/mxfp4",
+   "reka"
+  ],
+  "nvidia/nemotron-3.5-super-vl": [
+   "crusoe/bf16",
+   "primalabs/nvfp4",
+   "deepinfra/fp4",
+   "baseten/fp4",
+   "river",
+   "coreweave/nvfp4",
+   "together",
+   "darkbloom/nvfp4",
+   "together/us"
+  ],
+  "minimax/minimax-m3.1-flash": [
+   "parasail/fp8",
+   "modelrun/fp4",
+   "inworld",
+   "doubleword/nvfp4",
+   "digitalocean",
+   "sambanova",
+   "inference-net/fp4/us",
+   "venice",
+   "minimax",
+   "inference-net/fp4",
+   "together",
+   "fireworks"
+  ],
+  "z-ai/glm-5.4": [
+   "alibaba",
+   "wafer/us",
+   "morph/nvfp4",
+   "primeintellect",
+   "inferact-vllm/openrouter",
+   "crusoe",
+   "primalabs/mxfp4",
+   "amazon-bedrock/global",
+   "modal",
+   "inference-net/fp8/us",
+   "nex-agi/mxfp8",
+   "morph/fast",
+   "amazon-bedrock/us",
+   "inworld/us",
+   "parasail/fp8",
+   "thinkingmachines/fp4",
+   "friendli",
+   "baseten/fp8",
+   "z-ai/fp8",
+   "mistral/nvfp4",
+   "inference-net/fp8",
+   "wafer/fp8",
+   "deepinfra/fp4"
+  ],
+  "z-ai/glm-5.3": [
+   "inceptron/fp4",
+   "tenstorrent/fp8",
+   "together/us",
+   "fireworks/spot",
+   "baseten/fast",
+   "wafer/fp4",
+   "pearl-research/fp4",
+   "fireworks/flex",
+   "friendli",
+   "baseten/fp4/us",
+   "cloudflare",
+   "akashml/fp4",
+   "parasail/fast",
+   "modelrun/fp4",
+   "fireworks/spot/flex",
+   "alibaba/prime",
+   "parasail/fp4",
+   "sail-research/us",
+   "fireworks",
+   "amazon-bedrock/us-east-1",
+   "decart/fp4",
+   "siliconflow/fp8",
+   "fireworks/us/spot",
+   "digitalocean",
+   "alibaba",
+   "doubleword/nvfp4/eu",
+   "baseten/fp4",
+   "together",
+   "wafer/us",
+   "modal",
+   "cohere/nvfp4",
+   "mistral/contributor",
+   "relace/fp4",
+   "reka",
+   "z-ai/fp8",
+   "mistral/zdr",
+   "sambanova",
+   "deepinfra/fp4/flex",
+   "inference-net/fp4",
+   "mistral/nvfp4",
+   "deepinfra/fp4",
+   "doubleword/nvfp4",
+   "baseten/us/fast",
+   "doubleword/fast",
+   "fireworks/fast",
+   "doubleword/eu/fast",
+   "coreweave/nvfp4",
+   "sail-research/fp8",
+   "inference-net/us"
+  ],
+  "qwen/qwen4-35b-a3b": [
+   "akashml/fp8",
+   "chutes/fp4",
+   "darkbloom/int4",
+   "modal/fp8",
+   "io-net/fp8",
+   "dekallm",
+   "featherless/bf16",
+   "morph/fp8",
+   "primeintellect/fp8",
+   "pearl-research/fp8",
+   "deepinfra/fp4",
+   "coreweave/bf16",
+   "primeintellect/fast",
+   "venice/fp8",
+   "inworld/us",
+   "primeintellect/flex",
+   "alibaba",
+   "nextbit/fp4"
+  ],
+  "nvidia/nemotron-3-ultra-550b-a55b": [
+   "deepinfra/fp4/flex",
+   "deepinfra/fp4",
+   "fireworks/spot",
+   "baseten/fp4",
+   "fireworks",
+   "kt/nvfp4",
+   "deepinfra/fp4/priority"
+  ]
+ },
+ "look_alikes": {
+  "deepseek/deepseek-v4.1-flash-1214": [
+   [
+    "baseten",
+    "baseten/us"
+   ],
+   [
+    "doubleword/fp8",
+    "doubleword/fp8/us"
+   ],
+   [
+    "inference-net/fast",
+    "inference-net/us/fast"
+   ],
+   [
+    "inference-net/fp8",
+    "inference-net/fp8/us"
+   ],
+   [
+    "sail-research/fp4",
+    "sail-research/fp4/us"
+   ]
+  ],
+  "deepseek/deepseek-v4.1-flash-1017": [
+   [
+    "baseten",
+    "baseten/us"
+   ],
+   [
+    "inference-net/fp8",
+    "inference-net/us"
+   ],
+   [
+    "sail-research/fp4",
+    "sail-research/fp4/us"
+   ]
+  ],
+  "deepseek/deepseek-v4.1-flash": [
+   [
+    "baseten",
+    "baseten/us"
+   ],
+   [
+    "inference-net/fp8",
+    "inference-net/us"
+   ]
+  ],
+  "z-ai/glm-5.3-flash": [
+   [
+    "inference-net/fp4",
+    "inference-net/us"
+   ],
+   [
+    "sail-research/fp4",
+    "sail-research/us"
+   ]
+  ],
+  "tencent/hy4-flash": [],
+  "moonshotai/kimi-k3.1-pro": [
+   [
+    "doubleword/mxfp4",
+    "doubleword/mxfp4/eu"
+   ],
+   [
+    "inference-net/fast",
+    "inference-net/us/fast"
+   ],
+   [
+    "inference-net/mxfp4",
+    "inference-net/mxfp4/us"
+   ],
+   [
+    "sail-research/fp4",
+    "sail-research/fp4/us"
+   ]
+  ],
+  "nvidia/nemotron-3.5-super-vl": [],
+  "minimax/minimax-m3.1-flash": [
+   [
+    "inference-net/fp4",
+    "inference-net/fp4/us"
+   ]
+  ],
+  "z-ai/glm-5.4": [
+   [
+    "inference-net/fp8",
+    "inference-net/fp8/us"
+   ],
+   [
+    "wafer/fp8",
+    "wafer/us"
+   ]
+  ],
+  "z-ai/glm-5.3": [
+   [
+    "baseten/fast",
+    "baseten/us/fast"
+   ],
+   [
+    "baseten/fp4",
+    "baseten/fp4/us"
+   ],
+   [
+    "doubleword/eu/fast",
+    "doubleword/fast"
+   ],
+   [
+    "doubleword/nvfp4",
+    "doubleword/nvfp4/eu"
+   ],
+   [
+    "inference-net/fp4",
+    "inference-net/us"
+   ]
+  ],
+  "qwen/qwen4-35b-a3b": [],
+  "nvidia/nemotron-3-ultra-550b-a55b": []
+ },
+ "planned_requests": 3292,
+ "max_usd": 15.0,
+ "requests": 3292,
+ "outcomes": {
+  "answered": 3176,
+  "cut_off": 14,
+  "no_answer_length": 19,
+  "thinking_only": 7,
+  "rate_limited": 31,
+  "account_policy": 36,
+  "rejected": 9
+ },
+ "charged_usd": 7.052252,
+ "spent_usd": 7.052252,
+ "stopped": null,
+ "error": null,
+ "void": [],
+ "not_run": [
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tag": "inferact-vllm/fast",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tag": "inferact-vllm/fast",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tag": "baseten/us",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tag": "baseten/us",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tag": "baseten",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tag": "baseten",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tag": "tenstorrent/fp8",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1214",
+   "tag": "tenstorrent/fp8",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "baseten",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "baseten",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "tenstorrent/fp8",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "tenstorrent/fp8",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "baseten/us",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "baseten/us",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "baseten/fast",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "baseten/fast",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "alibaba",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "tag": "alibaba",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "tag": "siliconflow/fp8",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "tag": "siliconflow/fp8",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "tag": "alibaba",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash",
+   "tag": "alibaba",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "tag": "siliconflow/fp8",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3-flash",
+   "tag": "siliconflow/fp8",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "tag": "amazon-bedrock/us-east-1",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "tag": "amazon-bedrock/us-east-1",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "tag": "amazon-bedrock/us-east-2",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "tag": "amazon-bedrock/us-east-2",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "tag": "relace/fp4",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "moonshotai/kimi-k3.1-pro",
+   "tag": "relace/fp4",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl",
+   "tag": "baseten/fp4",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "nvidia/nemotron-3.5-super-vl",
+   "tag": "baseten/fp4",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "minimax/minimax-m3.1-flash",
+   "tag": "venice",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "minimax/minimax-m3.1-flash",
+   "tag": "venice",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "minimax/minimax-m3.1-flash",
+   "tag": "minimax",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "minimax/minimax-m3.1-flash",
+   "tag": "minimax",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.4",
+   "tag": "baseten/fp8",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.4",
+   "tag": "baseten/fp8",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "baseten/fast",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "baseten/fast",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "tenstorrent/fp8",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "tenstorrent/fp8",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "inceptron/fp4",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "inceptron/fp4",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "alibaba/prime",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "alibaba/prime",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "alibaba",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "alibaba",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "siliconflow/fp8",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "siliconflow/fp8",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "baseten/us/fast",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "baseten/us/fast",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "relace/fp4",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "z-ai/glm-5.3",
+   "tag": "relace/fp4",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "tag": "baseten/fp4",
+   "workload": "json_schema",
+   "repeat": 0,
+   "why": "not offered"
+  },
+  {
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "tag": "baseten/fp4",
+   "workload": "json_schema",
+   "repeat": 1,
+   "why": "not offered"
+  }
+ ],
+ "unreadable_providers": []
+}

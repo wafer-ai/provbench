@@ -1,0 +1,5 @@
+data/pilot/smoke-*
+data/pilot/*.md
+__pycache__/
+*.pyc
+.DS_Store

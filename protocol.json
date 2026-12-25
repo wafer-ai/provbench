@@ -1,0 +1,539 @@
+{
+ "version": 5,
+ "status": "draft",
+ "router": "https://openrouter.ai/api/v1",
+ "model_rule": "the 10 open-weight models with the most tokens routed over the ranking window, by the router's public usage ranking and its own open-weight flag, and every further model the published ranking cannot tell apart from place 10; tokens routed to a special listing of a model count for the model, and the model is measured through its plain listing; a model the ranking names and the router's model list does not have cannot be measured and is listed as left out",
+ "ranking_window_rule": "the 7 full days that end two days before the day the protocol is released; the ranking is fetched on that day or the day before",
+ "endpoint_rule": "every endpoint the router lists for the model when the slot starts, each as its own row, named by the router's tag",
+ "ranking_window": [
+  "2026-12-17",
+  "2026-12-23"
+ ],
+ "source": "Source: OpenRouter (openrouter.ai/rankings), as of 2026-12-24T23:35:44.574Z",
+ "models": [
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1214",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+   "permaslug": "deepseek/deepseek-v4.1-flash-20261214",
+   "rank": 1,
+   "tokens": 124249722158687,
+   "tokens_at_most": 125259415151463
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash-1017",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+   "permaslug": "deepseek/deepseek-v4.1-flash-20261017",
+   "rank": 2,
+   "tokens": 37061682489031,
+   "tokens_at_most": 38071375481807
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "name": "DeepSeek: DeepSeek V4.1 Flash",
+   "permaslug": "deepseek/deepseek-v4.1-flash-20260910",
+   "rank": 3,
+   "tokens": 11388429388893,
+   "tokens_at_most": 11893275885281
+  },
+  {
+   "id": "z-ai/glm-5.3-flash",
+   "name": "Z.ai: GLM 5.3 Flash",
+   "permaslug": "z-ai/glm-5.3-flash-20260826",
+   "rank": 4,
+   "tokens": 7373451374034,
+   "tokens_at_most": 8383144366810
+  },
+  {
+   "id": "tencent/hy4-flash",
+   "name": "Tencent: Hy4 flash",
+   "permaslug": "tencent/hy4-flash-20261116",
+   "rank": 5,
+   "tokens": 6515788170238,
+   "tokens_at_most": 6515788170238
+  },
+  {
+   "id": "moonshotai/kimi-k3.1-pro",
+   "name": "MoonshotAI: Kimi K3.1 Pro",
+   "permaslug": "moonshotai/kimi-k3.1-pro-20261023",
+   "rank": 6,
+   "tokens": 4841874179576,
+   "tokens_at_most": 5851567172352
+  },
+  {
+   "id": "nvidia/nemotron-3.5-super-vl",
+   "name": "NVIDIA: Nemotron 3.5 Super VL",
+   "permaslug": "nvidia/nemotron-3.5-super-vl-20261015",
+   "rank": 7,
+   "tokens": 4102359234747,
+   "tokens_at_most": 4607205731135
+  },
+  {
+   "id": "minimax/minimax-m3.1-flash",
+   "name": "MiniMax: MiniMax M3.1 Flash",
+   "permaslug": "minimax/minimax-m3.1-flash-20261019",
+   "rank": 8,
+   "tokens": 2902866608550,
+   "tokens_at_most": 2902866608550
+  },
+  {
+   "id": "z-ai/glm-5.4",
+   "name": "Z.ai: GLM 5.4",
+   "permaslug": "z-ai/glm-5.4-20261202",
+   "rank": 9,
+   "tokens": 2570071876602,
+   "tokens_at_most": 2570071876602
+  },
+  {
+   "id": "z-ai/glm-5.3",
+   "name": "Z.ai: GLM 5.3",
+   "permaslug": "z-ai/glm-5.3-20260816",
+   "rank": 10,
+   "tokens": 2485405618023,
+   "tokens_at_most": 3999945107187
+  },
+  {
+   "id": "qwen/qwen4-35b-a3b",
+   "name": "Qwen: Qwen4 35B A3B",
+   "permaslug": "qwen/qwen4-35b-a3b-20261203",
+   "rank": 11,
+   "tokens": 2261332795067,
+   "tokens_at_most": 3271025787843,
+   "why": "cannot be told apart from place 10 by the published ranking: it had between 2261332795067 and 3271025787843 tokens, and place 10 had at least 2485405618023"
+  },
+  {
+   "id": "nvidia/nemotron-3-ultra-550b-a55b",
+   "name": "NVIDIA: Nemotron 3 Ultra",
+   "permaslug": "nvidia/nemotron-3-ultra-550b-a55b-20260604",
+   "rank": 12,
+   "tokens": 2103431539164,
+   "tokens_at_most": 2744085591876,
+   "why": "cannot be told apart from place 10 by the published ranking: it had between 2103431539164 and 2744085591876 tokens, and place 10 had at least 2485405618023"
+  }
+ ],
+ "undecided": 2,
+ "left_out": [
+  {
+   "permaslug": "openai/gpt-6-luna-20260922",
+   "tokens": 7870279386935,
+   "tokens_at_most": 8375125883323,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "anthropic/claude-opus-5.5-20260921",
+   "tokens": 7514453625361,
+   "tokens_at_most": 8019300121749,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "meta/muse-ember-1.1-20261208",
+   "tokens": 6141986251783,
+   "tokens_at_most": 6141986251783,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "upstage/solar-mini-4-5-20261125",
+   "tokens": 4969786606957,
+   "tokens_at_most": 4969786606957,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "anthropic/claude-haiku-5.5-20261007",
+   "tokens": 3240741447987,
+   "tokens_at_most": 3745587944375,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "typesafe/jev-1.14-20261014",
+   "tokens": 3187792542763,
+   "tokens_at_most": 3187792542763,
+   "why": "not in the router's model list"
+  },
+  {
+   "permaslug": "google/gemini-4-neon-20261118",
+   "tokens": 3125714510310,
+   "tokens_at_most": 3630561006698,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "typesafe/jev-1.13-20260917",
+   "tokens": 3021558598921,
+   "tokens_at_most": 3021558598921,
+   "why": "not in the router's model list"
+  },
+  {
+   "permaslug": "anthropic/claude-sonnet-5.5-20260928",
+   "tokens": 2832768831303,
+   "tokens_at_most": 3337615327691,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "openai/gpt-6.2-sol-20261117",
+   "tokens": 2471867634232,
+   "tokens_at_most": 2976714130620,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "mistralai/mistral-5-flash-20261217",
+   "tokens": 2199307383784,
+   "tokens_at_most": 2277003249723,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "openai/gpt-6.1-sol-20260929",
+   "tokens": 1895005400497,
+   "tokens_at_most": 2399851896885,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "deepseek/deepseek-v4-flash-20260423",
+   "tokens": 1828328366416,
+   "tokens_at_most": 1828328366416,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "minimax/minimax-m4-20261203",
+   "tokens": 1772922773826,
+   "tokens_at_most": 1850618639765,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "xiaomi/mimo-v2.6-flash-20260921",
+   "tokens": 1772245489162,
+   "tokens_at_most": 1772245489162,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "deepseek/deepseek-v4-flash-20260731",
+   "tokens": 1762477283285,
+   "tokens_at_most": 2267323779673,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "mistralai/mistral-5-nano-20261217",
+   "tokens": 1530833853811,
+   "tokens_at_most": 1608529719750,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "google/gemini-3.8-flash-20260902",
+   "tokens": 1508630628563,
+   "tokens_at_most": 2013477124951,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "typesafe/jev-1.16-20261216",
+   "tokens": 1324662900926,
+   "tokens_at_most": 1324662900926,
+   "why": "not in the router's model list"
+  },
+  {
+   "permaslug": "openai/gpt-6.3-astra-20261211",
+   "tokens": 1249426506113,
+   "tokens_at_most": 1754273002501,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "openai/gpt-6.1-terra-20261026",
+   "tokens": 1177753555630,
+   "tokens_at_most": 1682600052018,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "anthropic/claude-fable-5.2-20261109",
+   "tokens": 1121867097516,
+   "tokens_at_most": 1626713593904,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "perplexity/pplx-decider-v1.3-20261112",
+   "tokens": 1031575842167,
+   "tokens_at_most": 1090867381820,
+   "why": "not in the router's model list"
+  },
+  {
+   "permaslug": "openai/gpt-5.6-luna-20260709",
+   "tokens": 834846153264,
+   "tokens_at_most": 1339692649652,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "xiaomi/mimo-v2.6-pro-20260921",
+   "tokens": 813512235956,
+   "tokens_at_most": 813512235956,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "meta/muse-ember-20261109",
+   "tokens": 727660003373,
+   "tokens_at_most": 804176020044,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "google/gemma-4-31b-it-20260402",
+   "tokens": 677506458989,
+   "tokens_at_most": 1687199451765,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "deepseek/deepseek-v4-pro-20260813",
+   "tokens": 655757373969,
+   "tokens_at_most": 655757373969,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "anthropic/claude-opus-5.6-20261221",
+   "tokens": 628924019031,
+   "tokens_at_most": 1486559432793,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "google/gemini-3-flash-preview-20251217",
+   "tokens": 628716399202,
+   "tokens_at_most": 1133562895590,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "scaledown/toolcall-20261201",
+   "tokens": 613699128973,
+   "tokens_at_most": 687041848702,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "minimax/minimax-m3-20260531",
+   "tokens": 598378911982,
+   "tokens_at_most": 1103225408370,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "thinkingmachines/inkling-2-small-20261107",
+   "tokens": 512147342998,
+   "tokens_at_most": 1153072899043,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "openai/gpt-6-luna-pro-20260922",
+   "tokens": 488483554132,
+   "tokens_at_most": 1052621590173,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "amazon/ergo-1.0-20261201",
+   "tokens": 462440814054,
+   "tokens_at_most": 1628544532054,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "anthropic/claude-sonnet-5.6-20261221",
+   "tokens": 301316042392,
+   "tokens_at_most": 1158951456154,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "google/gemini-helium-20261218",
+   "tokens": 279198323181,
+   "tokens_at_most": 1060317720272,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "google/gemini-4-hydrogen-20261112",
+   "tokens": 269901337315,
+   "tokens_at_most": 1062612969041,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "nvidia/nemotron-3.5-lightning-20260807",
+   "tokens": 262568940226,
+   "tokens_at_most": 1073718036750,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "google/gemini-4-carbon-20261110",
+   "tokens": 248446157995,
+   "tokens_at_most": 1030551409920,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "tencent/hy4-20261104",
+   "tokens": 230182480105,
+   "tokens_at_most": 658512959822,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "google/gemma-4-26b-a4b-it-20260403",
+   "tokens": 215775427809,
+   "tokens_at_most": 1518965798306,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "z-ai/glm-5.2-20260616",
+   "tokens": 200502844217,
+   "tokens_at_most": 506805444353,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "thinkingmachines/inkling-2-mini-20261120",
+   "tokens": 199318258529,
+   "tokens_at_most": 1054799368695,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "qwen/qwen3.8-flash-20260826",
+   "tokens": 179129392084,
+   "tokens_at_most": 529730867350,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "prime-intellect/intellect-4-20261218",
+   "tokens": 171235352511,
+   "tokens_at_most": 1058900465706,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "google/gemini-3.1-flash-lite-20260507",
+   "tokens": 162512428859,
+   "tokens_at_most": 1017960400513,
+   "why": "not open-weight"
+  },
+  {
+   "permaslug": "perplexity/pplx-decider-v1.2-20261016",
+   "tokens": 158611307219,
+   "tokens_at_most": 509245920997,
+   "why": "not in the router's model list"
+  },
+  {
+   "permaslug": "qwen/qwen3.6-35b-a3b-20260415",
+   "tokens": 118923893914,
+   "tokens_at_most": 545055531017,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "liquid/d1-ultra-20261015",
+   "tokens": 97945683156,
+   "tokens_at_most": 525096313605,
+   "why": "not in the router's model list"
+  },
+  {
+   "permaslug": "qwen/qwen3.8-27b-20260814",
+   "tokens": 89652067458,
+   "tokens_at_most": 1526495690683,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "meta/muse-glimmer-1.5-20261218",
+   "tokens": 88049538634,
+   "tokens_at_most": 519553315293,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "recursive/flint-v1.1-20261202",
+   "tokens": 67270309605,
+   "tokens_at_most": 512825266340,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "moonshotai/kimi-k3-20260715",
+   "tokens": 64571536972,
+   "tokens_at_most": 1519819486483,
+   "why": "below the top 10"
+  },
+  {
+   "permaslug": "langchain/raven-1-20261208",
+   "tokens": 64534876620,
+   "tokens_at_most": 510089833355,
+   "why": "not in the router's model list"
+  },
+  {
+   "permaslug": "openai/gpt-6.2-astra-20261117",
+   "tokens": 63771854015,
+   "tokens_at_most": 1010728506863,
+   "why": "not open-weight"
+  }
+ ],
+ "release_day": null,
+ "window_rule": "the 14 days that begin at 00:00 UTC on the first Monday at least 14 days after the day the protocol is released",
+ "window": null,
+ "draw_of": 12,
+ "hours_rule": "an hour of the window is a slot when the first 32 bits of the SHA-256 of \"due|\" followed by the hour's salt, read as a number, divide by 12; the command is started every hour and writes every hour it checked in the log of hours; a slot starts within 120 seconds of its hour or not at all, ends within its hour, and is never run again",
+ "salt_rule": "each slot's requests and order are derived from the randomness of the first round of the drand default chain made once the slot's hour began",
+ "vantage": "a laptop on a consumer internet connection",
+ "operator": null,
+ "max_usd_per_slot": null,
+ "start_within_seconds": 120,
+ "turn_gap": 2.0,
+ "endpoint_hangs": 3,
+ "endpoint_budget": 1500.0,
+ "endpoint_time_rule": "an endpoint is sent no more requests in a slot once 3 of its requests in a row have ended at the idle or the deadline limit, or once it has used 1500 seconds of the slot; what it was not sent counts against it",
+ "endpoint_start_by": 1680.0,
+ "endpoint_start_rule": "no endpoint is started later than the second of the hour that leaves room for an endpoint's whole time, one request more and 120 seconds of margin before the hour ends; the requests of an endpoint whose turn had not come by then are not sent and are set aside, and which endpoints those are is drawn from the salt with the order",
+ "parallel": 48,
+ "limits": {
+  "connect": 15,
+  "idle": 90,
+  "deadline": 300
+ },
+ "scoring": {
+  "min_slots": 8,
+  "min_good": 0.9,
+  "min_pieces": 8,
+  "min_span": 0.1,
+  "bracket": 3,
+  "resamples": 1000,
+  "ranked": {
+   "cached_turn": [
+    "first_token",
+    "first_answer",
+    "total_time",
+    "usd_per_answer"
+   ],
+   "chat_short": [
+    "first_token",
+    "first_answer",
+    "total_time",
+    "chars_per_s",
+    "gen_speed",
+    "usd_per_answer"
+   ],
+   "json_schema": [
+    "first_token",
+    "first_answer",
+    "total_time",
+    "usd_per_answer"
+   ],
+   "long_answer": [
+    "first_token",
+    "first_answer",
+    "total_time",
+    "chars_per_s",
+    "gen_speed",
+    "usd_per_answer"
+   ],
+   "long_context": [
+    "first_token",
+    "first_answer",
+    "total_time",
+    "usd_per_answer"
+   ],
+   "tool_call": [
+    "first_token",
+    "first_answer",
+    "total_time",
+    "usd_per_answer"
+   ]
+  },
+  "shown_only": [
+   "first_token",
+   "gen_speed"
+  ],
+  "by_share": [
+   "schema_only",
+   "ledger"
+  ],
+  "lower_is_better": [
+   "first_token",
+   "first_answer",
+   "total_time",
+   "usd_per_answer"
+  ]
+ },
+ "analysis_code": "05810fb250a4953f43f3d17426c622bcef1ee4ea11fd67e98f7ffac3eb58288e"
+}
