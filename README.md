@@ -99,5 +99,8 @@ published rows are never edited or removed.
 
 ## Licence and sources
 
-Model ranking and endpoint listings: OpenRouter (openrouter.ai/rankings), CC BY 4.0. No licence has been chosen
-yet for the code and the measurement data in this repository; until one is stated here, none is granted.
+- Code, tests, the protocol and its documents: MIT, in `LICENSE`.
+- Measurement data this benchmark produced, under `data/`: CC BY 4.0, in `LICENSE-DATA`. Credit "provbench, run by
+  Wafer" and link to this repository.
+- Model ranking and endpoint listings under `data/freeze/`: OpenRouter (openrouter.ai/rankings), CC BY 4.0. They stay
+  credited to OpenRouter.
