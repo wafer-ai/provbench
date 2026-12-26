@@ -14,6 +14,10 @@ endpoints stand, gives the same counts for every other provider, and marks each 
 figure the protocol quotes from them can be counted again. A trial is never part of a result. The first measured
 window starts at least fourteen days after the protocol is released, and the release has not been made.
 
+**The release day is January 4, 2027.** It was named here on December 26, 2026, before the seven days of usage
+that will decide the list of models (December 27 to January 2) had begun, so the day was not picked with that list
+in view. The first measured window is then the fourteen days from 00:00 UTC on January 18, 2027.
+
 ## What is here
 
 - `PROTOCOL.md`: the method, its limits, what changed after each trial, and how to ask for a correction.
@@ -43,7 +47,9 @@ python3 -m unittest tests.test_analyze                    # the tests, one file 
 ```
 
 The first four trials were measured by earlier versions of the code, so `verify` reports them as not checked
-against the files here; the protocol says which figures of theirs can still be counted again and how.
+against the files here; the protocol says which figures of theirs can still be counted again and how. The fifth
+was measured by the code here under an earlier `protocol.json` (the analysis files changed once after it), so its
+`protocol` line says not checked and every other line says ok.
 
 Once a result is published:
 
@@ -64,7 +70,7 @@ python3 -m unittest tests.test_analyze                    # the tests, one file 
   the hour anyone can compute it, and the traffic can be recognised; the protocol says what that means.
 - **When it starts** follows from the day the protocol is released: the first hour is at least fourteen days
   later, so every provider can read the method first. The release day itself is Wafer's choice, and the list of
-  models follows from it too.
+  models follows from it too; for the first result the day was named before its ranking existed (see above).
 - **What was measured** cannot be edited quietly: every slot's rows have a digest, the log of hours holds the
   digest of every manifest, every request can be rebuilt, and the router's own clock is in every reply id.
 - **Which endpoints a slot runs out of time for** is drawn too: the order of endpoints comes from the beacon round,
@@ -72,7 +78,8 @@ python3 -m unittest tests.test_analyze                    # the tests, one file 
 - A slot starts within two minutes of its hour or not at all, ends inside its hour, and is never run again. An
   hour that was due and has no counted slot is named, and the report's title says the result is partial.
 
-What this does not close is in the protocol's limits: Wafer still holds the files, picks the release day, could
+What this does not close is in the protocol's limits: Wafer still holds the files, picked the release day (in
+advance, with only the hosting site's commit date as the outside record of when), could
 run an hour a second time and keep the better copy without a trace, wrote the test, ran five trials before the
 rules were final, measures from one place it chose on one account, and commissioned every review. No outside
 party has witnessed or reviewed any of it yet.

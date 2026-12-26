@@ -694,6 +694,29 @@ class Fingerprints(unittest.TestCase):
         self.assertIn("0 attempts in 0 counted slots", text)
         self.assertNotIn("## a/m", text)
 
+    def test_a_pilot_run_on_the_protocols_first_models_is_counted_as_the_checks_accept_it_and_the_report_says_which_cut(self):
+        """The check of the saved files accepts a pilot measured under the protocol cut to its first models; the report left
+        the same pilot out as measured by other files unless it was told to accept any fingerprint at all."""
+        wide = dict(PROTOCOL, models=list(PROTOCOL["models"]) + [dict(PROTOCOL["models"][0], id="y/never"), dict(PROTOCOL["models"][0], id="z/never")])
+        first, two = (run._sha(dict(wide, models=wide["models"][:n])) for n in (1, 2))
+        pilots = lambda sha: [dict(m, pilot=True, draw=None, protocol_sha=sha) for m in manifests(wide)]
+        for sha, words in ((first, "model"), (two, "2 models")):
+            text = build(made=pilots(sha), protocol=wide)
+            self.assertIn("12 slots counted", text)
+            self.assertNotIn("includes slots measured by other", text.splitlines()[0])
+            self.assertIn("Measured by measuring code `%s`, protocol `%s`, protocol document `%s`: the files this report was made from, with the "
+                          "protocol (`%s` here) cut to its first %s, as a pilot may be run." % (
+                              run.code_sha()[:12], sha[:12], run.document_sha()[:12], run._sha(wide)[:12], words), text)
+            self.assertIn("- `%s`: counted; " % S[3], text)
+        published = [dict(m, protocol_sha=first) if m["slot"] == S[3] else m for m in manifests(wide)]
+        self.assertIn("- `%s`: left out: measured by other files" % S[3], build(made=published, protocol=wide))     # a cut is for a pilot only
+        tail = run._sha(dict(wide, models=wide["models"][1:]))                                                    # not its first models
+        for other in (tail, "feed" * 16):
+            self.assertIn("0 slots counted", build(made=pilots(other), protocol=wide))
+        whole = build(made=pilots(run._sha(wide)), protocol=wide)
+        self.assertIn("12 slots counted", whole)
+        self.assertIn(": the files this report was made from, as for every counted slot.", whole)
+
     def test_a_pilot_report_may_be_told_to_accept_other_fingerprints_and_then_says_so_in_its_title(self):
         made = [dict(m, pilot=True, draw=None, code_sha="beef" * 16) for m in manifests()]
         self.assertIn("0 slots counted", build(made=made))

@@ -21,7 +21,10 @@ arrange. Where a rule cannot remove the conflict, the limits say so.
 - **The operator chooses one day, and the rest follows from it.** The day the protocol is released is the
   operator's choice. From that day follow, by rules the code holds, the seven days of usage that decide the list of
   models and the first hour of measuring, at least fourteen days later. The choice is not neutral: the usage
-  ranking is public every day, so the operator can see which models each day would give (see the limits).
+  ranking is public every day, so the operator can see which models each day would give (see the limits). For the
+  first result the day was therefore named before its ranking existed: on December 26, 2026 this file named
+  **January 4, 2027**, the earliest day whose seven days of usage (December 27 to January 2) had not begun. Its
+  window is the fourteen days from 00:00 UTC on January 18, 2027.
 - **The operator cannot quietly edit what was measured.** Every slot's rows carry a digest, every request can be
   rebuilt from public randomness, and the router's own clock is in every reply. `python3 -m provbench.verify`
   checks what the saved files can show (see Checking a result); the limits say what they cannot.
@@ -33,7 +36,7 @@ arrange. Where a rule cannot remove the conflict, the limits say so.
   gives a suffix (such as a free listing) are added to their model. Whether Wafer serves a model plays no part.
   - **The window follows from the release day.** It is the seven full days that end two days before the day the
     protocol is released. The code refuses to freeze against any other window. The release day itself is the
-    operator's choice.
+    operator's choice; for the first result it was named in advance (see Who runs this).
   - The public ranking names only the fifty largest listings of each day and puts the rest in one row. So a
     model's total is known only between two bounds: at least the tokens it is named with, and at most that plus,
     for each day it is not named, that day's smallest named amount for each of its listings.
@@ -465,7 +468,12 @@ What nothing outside the operator's hands vouches for:
   the seven days), and `mistralai/mistral-5-flash`, which it does not serve, is rising behind it (0, 0.30, 0.21,
   0.41, 0.39, 0.44, 0.46). Over the last six of those days the second had more tokens than the first, so a
   release a few days later would probably put the second in the list and the first out. Closing this needs the
-  release day named in public before the ranking for its window exists.
+  release day named in public before the ranking for its window exists. For the first result that was done: on
+  December 26, 2026 this repository named January 4, 2027, the earliest day whose ranking window (December 27 to
+  January 2) had not begun when it was named. Two things still rest on the operator. The only outside record of
+  when the day was named is the hosting site's date on the commit that named it. And the operator could let the
+  day pass without releasing; then nothing is published under this naming, and a new day has to be named the same
+  way, which this file would say.
 - **The beacon's signatures are compared, not verified.** The checks compare each saved signature with the
   beacon's own public record of the round. They do not verify the signature against the beacon's public key, so
   they trust that record.
@@ -684,11 +692,14 @@ What the fifth trial showed:
   `closing` and the window said "not checked": a pilot is not drawn and has no line in an hours log. That is what
   the checks said with the files as they were when the slot was measured. Once the measuring code or the analysis
   files change again, the checks that rebuild from them say "not checked" for this trial as for the first four.
-- The report does not count such a pilot unless told to. It leaves out a slot whose manifest states another
+- The report did not count such a pilot unless told to. It left out a slot whose manifest states another
   protocol fingerprint than the file it is given, and a pilot run on the first models of the protocol states the
-  fingerprint of the protocol so cut. `verify` knows that case and the report does not, so the tables of this
-  trial need `--other-fingerprints`, and their title then says they include slots measured by other files. This
-  is not corrected in this version.
+  fingerprint of the protocol so cut. `verify` knew that case and the report did not, so the tables of this trial
+  were made with `--other-fingerprints`, and their title says they include slots measured by other files.
+  Corrected on December 26, after the trial: the report now uses the check's own rule, counts a pilot measured
+  under the protocol cut to its first models, and names the cut in its "Measured by" line. That changed the
+  analysis files, and with them the fingerprint `protocol.json` states for them, so `verify` now says "not
+  checked" for this trial's `protocol` line as for the first four; every other line of it still says ok.
 - At the doubled limits 2 of the 595 chats and 9 of the 199 long answers that reached an endpoint ended at their
   token limit, none of them Wafer's (24 chats, 8 long answers). Seven of the nine long answers were on
   `z-ai/glm-5.3-flash`, where two more ran into the 300 seconds: 9 of that model's 45 long answers failed (see the
@@ -788,9 +799,10 @@ Not changed, and why:
 
 - **One measuring place.** Three rented machines would do; the operator has not decided to pay for them.
 - **One paying account, and the one used so far shuts endpoints out.** A second account is the operator's to open.
-- **No outside witness, no outside review, no public record of the freeze, no release day named in advance.**
-  Each needs a step outside this repository that has not been taken. Until they are, the limits above stand as
-  written, and a reader should weigh the result accordingly.
+- **No outside witness, no outside review, no public record of the freeze.** Each needs a step outside this
+  repository that has not been taken. Until they are, the limits above stand as written, and a reader should
+  weigh the result accordingly. The release day of the first result has since been named in advance (December
+  26, 2026; see the limits).
 - **The grading of exact values.** A full stop after an exact value still makes it wrong. In the fourth trial
   that decided none of the 99 answers that came back whole and were graded wrong: 92 were schema-only values, 5
   were ledger values, 2 were structured output.

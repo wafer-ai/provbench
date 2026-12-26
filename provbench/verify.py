@@ -410,6 +410,16 @@ def grades_check(manifest, rows, listings, protocol, built=None):
         "; %s no reply, as such a row must" % _s(idle, "row of a request that was not sent carries", "rows of requests that were not sent carry") if idle else "")
 
 
+def cut(protocol, stated):
+    """How many of the protocol's first models the fingerprint `stated` is the protocol cut to, as a pilot may be run;
+    None when it is the fingerprint of no such cut (the whole protocol is not a cut of itself)."""
+    models = protocol.get("models") if isinstance(protocol.get("models"), list) else []
+    for n in range(1, len(models)):
+        if run._sha(dict(protocol, models=models[:n])) == stated:
+            return n
+    return None
+
+
 def protocol_check(manifest, protocol):
     """(l) The manifest states the fingerprint of the protocol the slot was measured under. The checks here rebuild the
     slot's requests, its draw and its cut-off from the protocol they are given, and the report counts the operator's
@@ -431,11 +441,10 @@ def protocol_check(manifest, protocol):
     if not pilot:
         return "failed: the manifest states that the slot was measured under the protocol with the fingerprint %s, and the protocol given here has %s" % (
             str(stated)[:12], here[:12])
-    models = protocol.get("models") if isinstance(protocol.get("models"), list) else []
-    for n in range(1, len(models)):
-        if run._sha(dict(protocol, models=models[:n])) == stated:
-            return "ok: the manifest states the fingerprint of the protocol given here cut to its first %s, as a pilot may be run (%s)" % (
-                "model" if n == 1 else "%d models" % n, stated[:12])
+    n = cut(protocol, stated)
+    if n:
+        return "ok: the manifest states the fingerprint of the protocol given here cut to its first %s, as a pilot may be run (%s)" % (
+            "model" if n == 1 else "%d models" % n, stated[:12])
     return ("not checked: a pilot may be run under a cut or an earlier draft of the protocol; this one states the fingerprint %s, which is neither that of the "
             "protocol given here (%s) nor that of its first models" % (str(stated)[:12], here[:12]))
 

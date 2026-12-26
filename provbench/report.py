@@ -329,9 +329,17 @@ def _prints(protocol):
     return (("code", "code_sha", run.code_sha()), ("protocol", "protocol_sha", run._sha(protocol)), ("document", "document_sha", run.document_sha()))
 
 
-def _other(manifest, prints):
-    """The fingerprints of a slot that are not those of the files this report is made from, as text."""
-    return ["%s %s, here %s" % (word, _sha(manifest.get(key)), _sha(here)) for word, key, here in prints if manifest.get(key) != here or not here]
+def _cut(manifest, protocol):
+    """How many of the protocol's first models a pilot was measured on, when its manifest states the fingerprint of the
+    protocol cut to them (the check of the saved files accepts the same cut); None for any other slot."""
+    return verify.cut(protocol, manifest.get("protocol_sha")) if manifest.get("pilot") else None
+
+
+def _other(manifest, prints, protocol):
+    """The fingerprints of a slot that are not those of the files this report is made from, as text. A pilot's
+    fingerprint of the protocol cut to its first models is the protocol's own."""
+    return ["%s %s, here %s" % (word, _sha(manifest.get(key)), _sha(here)) for word, key, here in prints
+            if (manifest.get(key) != here or not here) and not (key == "protocol_sha" and here and _cut(manifest, protocol))]
 
 
 def _hours(protocol):
@@ -480,7 +488,7 @@ def slots(manifests, protocol, now=None, rows=None, hours=None, verified=None, o
             out.append("the protocol states no window")
         elif not pilot and m["slot"] not in window:
             out.append("its hour is not in the protocol's window")
-        other = _other(m, prints)
+        other = _other(m, prints, protocol)
         if other and not (pilot and other_fingerprints):
             out.append("measured by other files than this report is made from (%s)" % "; ".join(other))
         if not pilot and not other and not standing.operator([m])[2] and m["operator"] != protocol.get("operator"):
@@ -757,7 +765,12 @@ def _measured(used, prints, protocol):
     text = "measuring code %s, protocol %s, protocol document %s"
     here = text % tuple(_sha(v) for _, _, v in prints)
     made = sorted({tuple(m.get(key) for _, key, _ in prints) for m in used}, key=str)
-    if all(not _other(m, prints) for m in used):
+    cuts = sorted({_cut(m, protocol) for m in used} - {None})
+    if all(not _other(m, prints, protocol) for m in used) and cuts:
+        said = "Measured by %s: the files this report was made from, with the protocol (%s here) cut to its first %s, as a pilot may be run." % (
+            "; ".join(text % tuple(_sha(v) for v in k) for k in made), _sha(prints[1][2]),
+            " or ".join("model" if n == 1 else "%d models" % n for n in cuts))
+    elif all(not _other(m, prints, protocol) for m in used):
         said = "Measured by %s: the files this report was made from, as for every counted slot." % here
     else:
         said = "Measured by %s. The files this report was made from are %s: not the same files, which only a pilot report accepts." % (
@@ -894,7 +907,7 @@ def markdown(rows, manifests, protocol, include_void=False, now=None, hours=None
     cell_map = analyze.cells(rows)
     tables = analyze.rankings(cell_map, minimum)
     stated = sorted({(m.get("vantage") or {}).get("stated") for m in used if (m.get("vantage") or {}).get("stated")})
-    out = [_title(pilot and bool(manifests), bool(names), bool(operator_tags), minimum, any(_other(m, prints) for m in used), include_void, flags), "",
+    out = [_title(pilot and bool(manifests), bool(names), bool(operator_tags), minimum, any(_other(m, prints, protocol) for m in used), include_void, flags), "",
            "%d attempts in %s, $%.2f charged. %s" % (sum(1 for r in rows if r["outcome"] not in analyze.NOT_MEASURED), _s(len(used), "counted slot"),
                                                      math.fsum(m.get("charged_usd") or 0 for m in used), protocol.get("source") or ""),
            "", _who(names, tags, silent, bool(operator_tags)), _measured(used, prints, protocol),
