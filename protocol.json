@@ -455,7 +455,7 @@
  "draw_of": 12,
  "hours_rule": "an hour of the window is a slot when the first 32 bits of the SHA-256 of \"due|\" followed by the hour's salt, read as a number, divide by 12; the command is started every hour and writes every hour it checked in the log of hours; a slot starts within 120 seconds of its hour or not at all, ends within its hour, and is never run again",
  "salt_rule": "each slot's requests and order are derived from the randomness of the first round of the drand default chain made once the slot's hour began",
- "vantage": "a laptop on a consumer internet connection",
+ "vantage": "a cloud server in the western United States (AWS us-west-2, Oregon), clock on UTC",
  "operator": null,
  "max_usd_per_slot": null,
  "start_within_seconds": 120,

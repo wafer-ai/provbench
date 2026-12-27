@@ -48,10 +48,10 @@ python3 -m unittest tests.test_analyze                    # the tests, one file 
 
 The first four trials were measured by earlier versions of the code, so `verify` reports them as not checked
 against the files here; the protocol says which figures of theirs can still be counted again and how. The fifth
-was measured by the code here under an earlier `protocol.json` (the analysis files changed once after it), so its
-`protocol` line says not checked and every other line says ok. The sixth was measured by the code and the
-`protocol.json` here, and every line that can be checked of a trial says ok. It is a void slot: the laptop it was
-measured from could not reach the router for 13 requests and slept during 9, and its times should not be read.
+and the sixth were measured by the code here under earlier drafts of `protocol.json` (the analysis files changed
+once after the fifth, and the place the slots are measured from after the sixth), so their `protocol` line says
+not checked and every other line says ok. The sixth is a void slot: the laptop it was measured from could not
+reach the router for 13 requests and slept during 9, and its times should not be read.
 
 Once a result is published:
 

@@ -437,11 +437,13 @@ Every exception to a check is listed by endpoint, with what was seen, and left i
 Where the slots are measured from is stated in `protocol.json` in general terms and copied into every slot's
 manifest with the machine's offset from UTC. A request made while the machine was asleep or suspended is detected
 (the wall clock runs ahead of the running clock) and voids the slot. Because the command must start within two
-minutes of every hour for fourteen days, the published slots need a machine that runs unattended. All six
-trials were measured from a laptop on a consumer connection in central North America (its clock six hours behind
-UTC). The sixth shows what such a machine can do to a slot: its connection was failing from its first minutes,
-and about twenty minutes in it went to sleep (see what the sixth trial showed). `protocol.json` still names that
-laptop; a published run cannot be measured from it.
+minutes of every hour for fourteen days, the published slots need a machine that runs unattended. `protocol.json`
+names it: a cloud server in the western United States (AWS us-west-2, Oregon), with its clock on UTC. The operator
+runs that server and chose it, and it is not set aside for this: other programs of the operator's run on it. The
+first six trials were measured elsewhere, from a laptop on a consumer connection in central North America (its
+clock six hours behind UTC), and their manifests say so. The sixth shows what such a machine can do to a slot:
+its connection was failing from its first minutes, and about twenty minutes in it went to sleep (see what the
+sixth trial showed). No trial has yet been measured from the server.
 
 ## Limits of this benchmark
 
@@ -517,8 +519,9 @@ What the paying account and the measuring place do to the numbers:
   the router refuses the account itself (key, balance or permission) voids the whole slot. The slot then shows as
   a due hour with no counted slot and the title says partial, but nothing shows whether the refusal was an
   accident.
-- **One client in one place, and the operator chose the place.** The trials were measured from central North
-  America, where the operator has endpoints the router tags `us`. Network distance to each provider differs and
+- **One client in one place, and the operator chose the place.** The first six trials were measured from central
+  North America, and the published slots are measured from the western United States; the operator has endpoints
+  the router tags `us`. Network distance to each provider differs and
   is part of every measured time. From one place the time to the first token is mostly that distance, so it is
   shown and not ranked. The times that are ranked carry the same distance, because most answers here are short:
   adding a tenth of a second to the operator's endpoints alone moves its count of top-quarter places on first
@@ -744,7 +747,9 @@ What the sixth trial showed:
   requests in flight; in three short wakes after that it began six more, each caught asleep; and the slot
   ended four hours and twenty minutes after it began. `verify` recounts both reasons from the rows, and
   every check that can be made of a pilot said ok (`requests` 3,279 of 3,279 rebuilt, `reach` all 207 endpoints,
-  `ids` 3,246 of 3,246).
+  `ids` 3,246 of 3,246). That is what the checks said with the files as they were when the slot was measured.
+  `protocol.json` was changed the next day to name the server the published slots are measured from, so the
+  `protocol` line of this trial now says "not checked", as the fifth's does; every other line still says ok.
 - Its times should not be read. The median connection took 1.43 seconds to open and 1,115 of 3,260 took over two
   seconds; in the fifth trial the median was 0.15 and none took as long as one second. In the same thirteen
   minutes 61 replies fell silent for 90 seconds and were ended, at endpoints of 27 providers on all five models

@@ -32,6 +32,7 @@ MODELS = {"data": [
 DAILY = (("lab/open-big-20261214", 100), ("lab/closed", 900), ("lab/open-mid", 50), ("lab/open-small", 40))
 FROZEN = ["--release-day", "2026-12-20", "--operator-name", "Alpha Labs", "--operator-tag", "alpha", "--operator-tag", "alpha-cloud",
           "--vantage", "a rented server in a made-up city", "--max-usd-per-slot", "80"]
+VANTAGE = "a cloud server in the western United States (AWS us-west-2, Oregon), clock on UTC"    # where the published slots are measured from
 SAVED = ["--ranking", os.path.join(HERE, "data", "freeze", "rankings-daily-2026-12-17_2026-12-23.json"),
          "--models", os.path.join(HERE, "data", "freeze", "models-2026-12-24.json")]
 
@@ -267,7 +268,7 @@ class Freeze(unittest.TestCase):
         window not yet stated, and nothing in it was typed by hand but where it is measured from."""
         out = os.path.join(tempfile.mkdtemp(), "protocol.json")
         with redirect_stdout(io.StringIO()):
-            freeze.main(SAVED + ["--vantage", "a laptop on a consumer internet connection", "--out", out])
+            freeze.main(SAVED + ["--vantage", VANTAGE, "--out", out])
         with open(out, "rb") as f, open(os.path.join(HERE, "protocol.json"), "rb") as g:
             made, kept = f.read(), g.read()
         self.assertEqual(made, kept)
