@@ -10,7 +10,7 @@ them: every reply, time and charge is in this repository, every request can be r
 one command checks the saved files, and one rebuilds every table. The report opens with where Wafer's own
 endpoints stand, gives the same counts for every other provider, and marks each of Wafer's endpoints.
 
-**No result has been published yet.** What is here is the method, the code and six trials, kept so that every
+**No result has been published yet.** What is here is the method, the code and seven trials, kept so that every
 figure the protocol quotes from them can be counted again. A trial is never part of a result. The first measured
 window starts at least fourteen days after the protocol is released, and the release has not been made.
 
@@ -40,8 +40,8 @@ in view. The first measured window is then the fourteen days from 00:00 UTC on J
 What runs today, on the trials:
 
 ```
-python3 -m provbench.verify data/pilot/2026-12-26T22     # the newest trial's saved files: rows, requests, salt, order, counts, grades
-python3 -m provbench.standing data/pilot/2026-12-26T22 --minimum 1 --operator-tag wafer --protocol protocol.json     # where every provider stood in it
+python3 -m provbench.verify data/pilot/2026-12-27T03     # the newest trial's saved files: rows, requests, salt, order, counts, grades
+python3 -m provbench.standing data/pilot/2026-12-27T03 --minimum 1 --operator-tag wafer --protocol protocol.json     # where every provider stood in it
 python3 -m provbench.run plan                             # what one slot sends, and its cost; needs no key
 python3 -m unittest tests.test_analyze                    # the tests, one file at a time
 ```
@@ -51,7 +51,9 @@ against the files here; the protocol says which figures of theirs can still be c
 and the sixth were measured by the code here under earlier drafts of `protocol.json` (the analysis files changed
 once after the fifth, and the place the slots are measured from after the sixth), so their `protocol` line says
 not checked and every other line says ok. The sixth is a void slot: the laptop it was measured from could not
-reach the router for 13 requests and slept during 9, and its times should not be read.
+reach the router for 13 requests and slept during 9, and its times should not be read. The seventh was measured
+from the server the published slots will be measured from, by the code and the `protocol.json` here, and every
+line that can be checked of a trial says ok.
 
 Once a result is published:
 
@@ -82,7 +84,7 @@ python3 -m unittest tests.test_analyze                    # the tests, one file 
 
 What this does not close is in the protocol's limits: Wafer still holds the files, picked the release day (in
 advance, with only the hosting site's commit date as the outside record of when), could
-run an hour a second time and keep the better copy without a trace, wrote the test, ran six trials before the
+run an hour a second time and keep the better copy without a trace, wrote the test, ran seven trials before the
 rules were final, measures from one place it chose on one account, and commissioned every review. No outside
 party has witnessed or reviewed any of it yet.
 

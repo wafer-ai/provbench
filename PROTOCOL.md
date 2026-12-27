@@ -401,8 +401,9 @@ What these checks do not see, so that nobody takes them for more than they are:
   at hand is not rebuilt: each such check says "not checked" and why. The first four trials in `data/pilot` are
   of that kind. On each of them `requests`, `reach`, `void`, `grades`, `protocol` and `pool` say they could not
   be made; the first three trials state no digest of their rows or listings; and the first, measured before a
-  slot had a salt, fails `salt`. The fifth and sixth trials were measured by this version's code, and what the
-  checks said of each is under "What the fifth trial showed" and "What the sixth trial showed" below.
+  slot had a salt, fails `salt`. The fifth, sixth and seventh trials were measured by this version's code, and
+  what the checks said of each is under "What the fifth trial showed", "What the sixth trial showed" and "What
+  the seventh trial showed" below.
 
 The checks give the same answer on any later Python. Every draw the code makes (the text of a request, the order
 of endpoints, the resampling behind an interval) uses only the one function of Python's generator that Python
@@ -443,7 +444,8 @@ runs that server and chose it, and it is not set aside for this: other programs 
 first six trials were measured elsewhere, from a laptop on a consumer connection in central North America (its
 clock six hours behind UTC), and their manifests say so. The sixth shows what such a machine can do to a slot:
 its connection was failing from its first minutes, and about twenty minutes in it went to sleep (see what the
-sixth trial showed). No trial has yet been measured from the server.
+sixth trial showed). The seventh trial was measured from the server, as a rehearsal of the published run (see
+what the seventh trial showed).
 
 ## Limits of this benchmark
 
@@ -485,7 +487,7 @@ What nothing outside the operator's hands vouches for:
 - **Whose hardware an endpoint runs on is not known.** The operator declares its own router tags and nothing
   checks them. Whether an endpoint under another provider's tag runs on the operator's hardware, or the other way
   round, this benchmark cannot see.
-- **The operator had a head start, and can still tune.** It wrote the test, ran six trials, and saw where its
+- **The operator had a head start, and can still tune.** It wrote the test, ran seven trials, and saw where its
   own endpoints stood in each before these rules were final (the figures are below). The fourteen days between
   release and the first hour give every other provider time to read the method; they do not undo what the
   operator already knew. This file does not list what the operator changed on its own endpoints since the first
@@ -497,41 +499,42 @@ What nothing outside the operator's hands vouches for:
 
 What the paying account and the measuring place do to the numbers:
 
-- **The paying account is the operator's, and it has been seen to allow every endpoint in one trial.** The first
-  five trials ran on an account whose settings refuse endpoints that may train on prompts. In the second, third,
-  fourth and fifth trials the router refused 24, 36, 42 and 48 requests for that reason: every request to the
-  model maker's own endpoint on the most-used model (`deepseek` on `deepseek/deepseek-v4.1-flash-1214`) and to
-  `mistral/contributor` on two or three models. A published slot with one such request is void. The sixth trial
-  ran on a second account of the operator's, set to allow every endpoint, and the router refused none of its
-  3,279 requests for that reason; the 48 to those three endpoints were answered. That is one hour on five
-  models. A published run is paid from that account. Nobody outside the operator can see its settings; what a
-  reader can check is that no counted slot holds such a refusal.
+- **The paying account is the operator's, and it has been seen to allow every endpoint in two trials.** The
+  first five trials ran on an account whose settings refuse endpoints that may train on prompts. In the second,
+  third, fourth and fifth trials the router refused 24, 36, 42 and 48 requests for that reason: every request to
+  the model maker's own endpoint on the most-used model (`deepseek` on `deepseek/deepseek-v4.1-flash-1214`) and
+  to `mistral/contributor` on two or three models. A published slot with one such request is void. The sixth and
+  seventh trials ran on a second account of the operator's, set to allow every endpoint, and the router refused
+  none of the 3,279 requests of either for that reason; the 48 to those three endpoints were answered both
+  times. That is two hours on five models. A published run is paid from that account. Nobody outside the
+  operator can see its settings; what a reader can check is that no counted slot holds such a refusal.
 - **A stall on the measuring side can pass for an endpoint's.** A reply that falls silent for 90 seconds is
   ended and counted as the endpoint's timeout, and the time a connection takes to open is part of every measured
   time. A slot is void when the measuring machine sleeps or cannot open a connection, not when its connection is
   merely slow or stalls. In the sixth trial both void rules were met, so the slot does not count; its 61
   silences in thirteen minutes and its connections that took a median of 1.43 seconds to open (the fifth trial:
-  no such silence, 0.15 seconds) show what a slot could hold without meeting either. Such a stall falls on
-  whichever endpoints are in flight, so it favours nobody by design, but nothing in a published slot tells it
-  from that many endpoints failing at once. Every row states how long its connection took to open, so a reader
-  can see a slot measured over a bad connection; no rule removes it.
+  no such silence, 0.15 seconds; the seventh, from the server: none, 0.02 seconds) show what a slot could hold
+  without meeting either. Such a stall falls on whichever endpoints are in flight, so it favours nobody by
+  design, but nothing in a published slot tells it from that many endpoints failing at once. Every row states
+  how long its connection took to open, so a reader can see a slot measured over a bad connection; no rule
+  removes it.
 - **One refusal of the paying account voids a slot, and the operator holds the account.** A single reply in which
   the router refuses the account itself (key, balance or permission) voids the whole slot. The slot then shows as
   a due hour with no counted slot and the title says partial, but nothing shows whether the refusal was an
   accident.
 - **One client in one place, and the operator chose the place.** The first six trials were measured from central
-  North America, and the published slots are measured from the western United States; the operator has endpoints
-  the router tags `us`. Network distance to each provider differs and
-  is part of every measured time. From one place the time to the first token is mostly that distance, so it is
-  shown and not ranked. The times that are ranked carry the same distance, because most answers here are short:
-  adding a tenth of a second to the operator's endpoints alone moves its count of top-quarter places on first
-  answer from 27 to 19 in the third trial, from 16 to 8 in the fourth and from 12 to 2 in the fifth, and on total
-  time from 26 to 16, from 15 to 9 and from 7 to 0 (the first five trials are below; the sixth, a void slot, was
-  not counted this way). An interval here comes from resampling slots measured from that one place: it shows how
-  steady the view from that place is, not what another place would see. A provider whose
-  servers are far from the measuring place, as most of the model makers' own endpoints are, stands worse here
-  than it would from nearer by. Three rented machines in three regions would show how much; the operator could
-  supply them and has not.
+  North America; the seventh was, and the published slots are, measured from the western United States. The
+  operator has endpoints the router tags `us`. Network distance to each provider differs and is part of every
+  measured time. From one place the time to the first token is mostly that distance, so it is shown and not
+  ranked. The times that are ranked carry the same distance, because most answers here are short: adding a tenth
+  of a second to the operator's endpoints alone moves its count of top-quarter places on first answer from 27 to
+  19 in the third trial, from 16 to 8 in the fourth and from 12 to 2 in the fifth, and on total time from 26 to
+  16, from 15 to 9 and from 7 to 0 (the first five trials are below; the sixth, a void slot, was not counted
+  this way). From the server, in the seventh trial, it moves them from 11 to 2 and from 8 to 2. An interval here
+  comes from resampling slots measured from that one place: it shows how steady the view from that place is, not
+  what another place would see. A provider whose servers are far from the measuring place, as most of the model
+  makers' own endpoints are, stands worse here than it would from nearer by. Three rented machines in three
+  regions would show how much; the operator could supply them and has not.
 - **One paying account at one account tier.** Another account can see other limits and other numbers, and the
   tier is not recorded.
 - **What is set aside can be influenced by a provider.** A refusal that names no provider is set aside when the
@@ -630,20 +633,20 @@ the hours log with a call that Windows does not have; the checks, the report and
 
 ## What changed, and what was known at the time
 
-Six trials have been run, none published: version 1 once (slot `2026-12-25T00`), version 2 once (slot
+Seven trials have been run, none published: version 1 once (slot `2026-12-25T00`), version 2 once (slot
 `2026-12-25T01`), version 3 once (slot `2026-12-25T03`: 3,292 requests to 372 endpoints of 12 models at 66
 providers, $7.05), version 4 once, on the first five models of its draft list (slot `2026-12-25T06`: 2,915
-requests to 211 endpoints at 56 providers, $2.27), and version 5 twice, on the first five models of its own draft
-list (slot `2026-12-25T19`: 3,260 requests to 206 endpoints at 54 providers, $2.90; and slot `2026-12-26T22`, on
-the second account: 3,279 requests to 207 endpoints at 56 providers, $3.03). After each of the first
-four, reviewers who had not written the code were asked to find every way the method could favour the party that
-runs it. Version 2 answers the first review, version 3 the second, version 4 the third and version 5 the fourth.
-Nobody but the people who run this benchmark has looked at the fifth or the sixth trial. Every change below was
-made after the
-trials' numbers had been seen by the people who run this benchmark, including where Wafer's own endpoints stood
-in them. That
-cannot be undone, so it is stated here, and no slot measured before this version is frozen is published as a
-result. The trial rows are in `data/pilot/`, so every figure in this section can be counted again.
+requests to 211 endpoints at 56 providers, $2.27), and version 5 three times, on the first five models of its
+own draft list (slot `2026-12-25T19`: 3,260 requests to 206 endpoints at 54 providers, $2.90; slot
+`2026-12-26T22`, on the second account: 3,279 requests to 207 endpoints at 56 providers, $3.03; and slot
+`2026-12-27T03`, on that account and from the server: 3,279 requests to 207 endpoints at 56 providers, $2.89).
+After each of the first four, reviewers who had not written the code were asked to find every way the method
+could favour the party that runs it. Version 2 answers the first review, version 3 the second, version 4 the
+third and version 5 the fourth. Nobody but the people who run this benchmark has looked at the fifth, the sixth
+or the seventh trial. Every change below was made after the trials' numbers had been seen by the people who run
+this benchmark, including where Wafer's own endpoints stood in them. That cannot be undone, so it is stated
+here, and no slot measured before this version is frozen is published as a result. The trial rows are in
+`data/pilot/`, so every figure in this section can be counted again.
 
 Where Wafer's endpoints stood, counted by `python3 -m provbench.standing <slot> --minimum 1 --operator-tag wafer
 --protocol protocol.json` with this version's rules over the rows as they were saved. A case is an endpoint of a
@@ -703,6 +706,16 @@ the last line of each trial is for that model alone.
   answer token: 3 and 15; by tokens 34%. Total time: 0 and 11; 23%. Cost: 20 and 34; 69%. Speed, 14 ranked: 0
   and 0; 0%. On the largest model: first answer 3 of 10, total time 2 of 10, speed 0 of 3, cost 6 of 10. Where
   Wafer stood among the providers was not counted for this slot.
+- **Seventh trial (version 5, five models, the first measured from the server).** 8 endpoints on 4 of the 5
+  models. Answered 128 of 128 (all others 3,065 of 3,151). Right on 121 of 128 (all others 2,963 of 3,151): six
+  of Wafer's eight answers on the schema-only item were wrong, so 2 of 8 right (all others 93 of 188), and one
+  of its sixteen on the JSON-schema item. The ledger: 24 of 24 right (all others 571 of 597). Of 47 ranked cases
+  (one of the 48 had too few good answers), first answer token: 11 and 26; by tokens 56%. Total time: 8 and 21;
+  38%. Cost: 24 and 38; 77%. Speed, 16 ranked: 0 and 7; 24%. On the largest model: first answer 6 of 12, total
+  time 3 of 12, speed 0 of 4, cost 9 of 12. There Wafer's two endpoints took 6.3 and 7.4 seconds in total on the
+  short chat, where the median endpoint took 6.0, and stood 35th and 42nd of the 65 ranked; on the long answer
+  they took 31 and 66 seconds, where the median endpoint took 18, and stood 59th and last of 66; on tool calls
+  29th and 46th of 65. Where Wafer stood among the providers was not counted for this slot.
 
 What the fourth trial showed against the method, which version 4's account of it left out:
 
@@ -758,6 +771,28 @@ What the sixth trial showed:
   measuring machine's connection that broke no connection would not void a slot (see the limits).
 - 8 requests were refused for rate, by endpoints of two providers, and set aside.
 
+What the seventh trial showed:
+
+- It was run to rehearse the published run on the server that will measure it: the same user, folder, key file
+  and code, started by hand as a pilot and not by the hourly timer. It began at 03:39:56 UTC and ended at
+  04:01:56, twenty-two minutes, and sent all 3,279 requests to 207 endpoints at 56 providers; $2.89.
+- The slot is not void, and every check that can be made of a pilot said ok, on the server and again on a copy
+  of the files (`requests` 3,279 of 3,279 rebuilt, `reach` all 207 endpoints, `ids` 3,204 of 3,204, `protocol`
+  ok). The operator copied the files off the server by hand, and the copy has the digest of the rows that the
+  manifest states.
+- The connection to the router took a median of 0.02 seconds to open and never more than 0.34 (the fifth trial,
+  from the laptop: 0.15 and 0.97). No connection failed, no request was caught asleep and no reply fell silent
+  for 90 seconds. 4 replies ran into the 300 seconds, at endpoints of 2 providers, none of them Wafer's.
+- The router refused none of the 3,279 requests for the account's settings, and the 48 requests to the three
+  endpoints that the first account had been refused were answered, as in the sixth trial.
+- 74 requests were refused for rate, by 8 endpoints of 6 providers, none of them Wafer's, and set aside.
+- Nothing in a slot records how busy the server was with its other programs. During this trial its one-minute
+  load average, read by hand four times, lay between 0.00 and 0.64 on two processors, and the benchmark used
+  under four minutes of processor time.
+- Wafer's places on the ranked times lean on distance from the server as they did from the laptop: a tenth of a
+  second added to its endpoints alone moves its top-quarter places on first answer from 11 to 2 and on total
+  time from 8 to 2 (see how much of the standing is distance, below).
+
 Earlier drafts of this file counted the trials with the rules of their day. Under version 4's rules the time to
 the first token was ranked, and Wafer stood in the top quarter on it in 48 of 70 cases in the first trial, 50 of
 70 in the second, 38 of 62 in the third and 33 of 47 in the fourth: its best measure in every trial. It is no
@@ -768,12 +803,14 @@ moves its count of top-quarter places as follows; speed and cost barely move.
 
 - First answer token: from 26 to 26, 20, 15 and 11 in the first trial; from 24 to 23, 17, 10 and 6 in the second;
   from 27 to 22, 19, 16 and 9 in the third; from 16 to 13, 8, 7 and 3 in the fourth; from 12 to 7, 2, 1 and 1 in
-  the fifth.
+  the fifth; from 11 to 6, 2, 2 and 1 in the seventh, the first measured from the server (the sixth, a void slot,
+  is not counted).
 - Total time: from 26 to 24, 18, 14 and 11; from 22 to 18, 13, 10 and 6; from 26 to 19, 16, 15 and 9; from 15 to
-  12, 9, 8 and 4; from 7 to 5, 0, 0 and 0.
+  12, 9, 8 and 4; from 7 to 5, 0, 0 and 0; from 8 to 5, 2, 2 and 1 in the seventh.
 - The last endpoint inside the top quarter of a table was behind the best one by 0.30, 0.22, 0.23, 0.27 and 0.22
   seconds on first answer and by 0.35, 0.24, 0.24, 0.30 and 0.24 seconds on total time (the median over the
-  tables of each trial), and by 0.12, 0.09, 0.10, 0.12 and 0.11 seconds on the first token. Earlier drafts gave
+  tables of each trial), and by 0.12, 0.09, 0.10, 0.12 and 0.11 seconds on the first token; in the seventh trial
+  by 0.23, 0.23 and 0.08 seconds. Earlier drafts gave
   0.02 to 0.06 seconds more for the first four trials, counted with a reading of the quarter mark that was not
   written down; these are counted with the rule above for what the top quarter is.
 
