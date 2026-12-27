@@ -447,6 +447,47 @@ its connection was failing from its first minutes, and about twenty minutes in i
 sixth trial showed). The seventh trial was measured from the server, as a rehearsal of the published run (see
 what the seventh trial showed).
 
+## Publishing as it is made
+
+The measuring machine is to publish what it saves by itself, to the branch `slots` of this repository, from the
+release day on. This section says how. It is not in use yet: the last paragraph says what is missing.
+
+`python3 -m provbench.publish push` is started each time the hours log gains a line. It commits the log and, of
+every slot whose hour is over, the manifest, the saved listings and the rows, and pushes the commit. The branch
+begins at the commit of the frozen code.
+
+- **A slot's line is public before the slot has a result.** The line that says a slot began is written before its
+  first request leaves, and that write starts the command, so the line is pushed while the slot is still running. A
+  slot that then went badly could not be dropped without the branch showing a slot that began and left no files.
+- **A slot's files follow when it has ended.** The write of the closing line starts the command again, and the
+  closing line, the manifest, the listings and the rows go in one commit. A slot that died and left no closing line
+  is published as it lies once the log has a later hour.
+- **The rows are published packed,** as `rows.jsonl.xz`. A slot on every model was 5,871 requests on the listings
+  of December 27, 2026, and the seventh trial's rows took 12 KB a request, so a slot's rows are about 70 MB as the
+  runner writes them; the host refuses a file over 100 MB. The manifest and the closing line state the digest of
+  the rows as written, and `python3 -m provbench.publish unpack data/slots` writes them back for the checks to
+  read.
+- **Nothing public is changed.** The command adds files by name (the log, and of a slot the manifest, the listings
+  and the packed rows) and nothing else that is on the machine. It never forces a push, amends a commit, fetches or
+  merges. A push the host refuses is left refused; what could not be sent stays committed on the machine and goes
+  with the next run. A log that changed anywhere but at its end is published all the same, and the commit says so
+  in capitals.
+- **The host dates every push.** GitHub records when each push to a branch arrived, which commit the branch moved
+  to, and whether it was a push, a forced push or a deletion, and shows that record of a public repository to
+  anyone (`https://api.github.com/repos/wafer-ai/provbench/activity`). The times inside the commits are the
+  machine's own.
+- **It is one more process on the machine while a slot runs.** The push of a begun slot's line runs, for the
+  seconds a push takes, while that slot's first requests are in flight. Which endpoints those are is drawn with the
+  order. The rows are packed after the slot has ended.
+- **It is in neither fingerprint.** `publish.py` makes no request, reads no key and builds no table, so a slot's
+  manifest does not state it. The branch holds the file as it was at the frozen commit; nothing shows that the
+  machine ran that file and no other.
+
+Not in place as of December 27, 2026: the key the machine will push with, a rule on the repository about what that
+key may push, and a rehearsal against this repository. The command and its tests (`tests/test_publish.py`, which
+run it against a stand-in repository) are here. Until the rest is in place and said here, every limit below stands
+as written.
+
 ## Limits of this benchmark
 
 What nothing outside the operator's hands vouches for:
@@ -620,6 +661,7 @@ protocol version; published rows are never edited.
 ## Reproducing
 
 ```
+python3 -m provbench.publish unpack data/slots            # once slots are published: their rows, as the runner wrote them
 python3 -m provbench.verify data/slots                    # check every slot's saved files; add --beacon to ask the beacon
 python3 -m provbench.report --data data/slots --out results/all.md     # rebuild every table (and all-with-void.md)
 python3 -m provbench.standing data/slots/* --protocol protocol.json    # where every provider's endpoints stand, from the rows

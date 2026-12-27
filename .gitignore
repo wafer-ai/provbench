@@ -3,3 +3,5 @@ data/pilot/*.md
 __pycache__/
 *.pyc
 .DS_Store
+data/slots/*/rows.jsonl
+data/slots/*/*.tmp

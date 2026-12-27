@@ -25,7 +25,8 @@ in view. The first measured window is then the fourteen days from 00:00 UTC on J
 - `provbench/`: the code. Python 3.9 or later, standard library only.
 - `data/slots/`: the published slots, one folder each, and `hours.jsonl`, the log of every hour of the window.
   Not here yet: it arrives with the first result.
-  - `rows.jsonl`: one line per request, with the full reply and every timestamp.
+  - `rows.jsonl`: one line per request, with the full reply and every timestamp. Published slots hold it packed
+    (`rows.jsonl.xz`); `python3 -m provbench.publish unpack data/slots` writes it back.
   - `manifest.json`: who ran it, when it ran and how it ended, the salt its requests were made from, the digest of
     its rows, the fingerprints of the measuring code, the protocol and its document, what was spent, what was not
     run and why.
@@ -58,6 +59,7 @@ line that can be checked of a trial says ok.
 Once a result is published:
 
 ```
+python3 -m provbench.publish unpack data/slots            # the rows of every slot, as the runner wrote them
 python3 -m provbench.verify data/slots --beacon           # every slot's saved files, and the hours log, against the beacon
 python3 -m provbench.report --data data/slots --out results/all.md --beacon     # rebuild every table (and all-with-void.md), asking the beacon too
 python3 -m provbench.standing data/slots/* --protocol protocol.json     # where every provider's endpoints stand

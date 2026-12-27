@@ -448,7 +448,8 @@ class Attempt(unittest.TestCase):
 
     def test_the_fingerprint_saved_with_a_slot_covers_the_files_that_measure_and_the_ones_that_only_read_have_their_own(self):
         here = {n for n in os.listdir(os.path.dirname(run.__file__)) if n.endswith(".py") and n != "__init__.py"}
-        self.assertEqual(set(run.MEASURING) | set(run.ANALYSIS), here)                     # no file of the code is in neither fingerprint
+        # no file of the code is in neither fingerprint, but the one that copies saved files to the public branch: it makes no row and no table (tests/test_publish.py)
+        self.assertEqual(set(run.MEASURING) | set(run.ANALYSIS) | {"publish.py"}, here)
         self.assertFalse(set(run.MEASURING) & set(run.ANALYSIS))
         self.assertEqual({"client.py", "run.py", "stream.py", "universe.py", "workloads.py"}, set(run.MEASURING))
         self.assertEqual({"analyze.py", "freeze.py", "report.py", "standing.py", "verify.py"}, set(run.ANALYSIS))
