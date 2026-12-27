@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "No result has been published yet. To cite the method or the code, cite this repository at the commit you read. Run by Wafer, which operates some of the endpoints measured."
+title: provbench
+abstract: "A pre-registered benchmark of every endpoint that OpenRouter lists for the most-used open-weight models: how often it answers, how soon, how fast, whether tool calls, structured output and exact work come back right, what caching it does, and what a good answer costs. The code is under MIT; the measurement data under data/ is under CC BY 4.0."
+type: software
+authors:
+  - name: "Wafer, Inc."
+repository-code: "https://github.com/wafer-ai/provbench"
+url: "https://github.com/wafer-ai/provbench"
+license: MIT
+keywords:
+  - benchmark
+  - inference
+  - open-weight models
+  - pre-registration

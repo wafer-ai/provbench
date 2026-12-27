@@ -35,6 +35,8 @@ in view. The first measured window is then the fourteen days from 00:00 UTC on J
 - `results/`: the tables built from the rows, and the same tables a second time with the void slots included.
   Not here yet either.
 - `tests/`: the tests. One of them fails if one of ten providers' names, Wafer's among them, appears in the code.
+- `AGENTS.md`: the same ground rules in short, for a coding agent or a model reading this repository.
+- `CITATION.cff`: how to cite it.
 
 ## Check it yourself
 
